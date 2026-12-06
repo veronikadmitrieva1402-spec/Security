@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: security-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:55432/security_service}
+    username: ${SPRING_DATASOURCE_USERNAME:security_app}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    issuer: ${JWT_ISSUER:security-service}
+    access_minutes: 15
+    refresh_days: 14
